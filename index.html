@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Library - Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Online Library Portal</h1></header>
+<div class="container">
+<div id="loginDiv">
+<h2>Login</h2>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p>Forgot password? <a onclick="forgotPassword()">Click here</a></p>
+<p>New user? <a onclick="showSignup()">Signup here</a></p>
+</div>
+
+<div id="signupDiv" class="hidden">
+<h2>Signup</h2>
+<input type="text" id="newUsername" placeholder="Username">
+<input type="password" id="newPassword" placeholder="Password">
+<input type="text" id="schoolName" placeholder="School Name">
+<input type="text" id="favBook" placeholder="Favourite Book">
+<button onclick="signup()">Signup</button>
+<p>Already have an account? <a onclick="showLogin()">Login here</a></p>
+</div>
+
+<div id="msg" class="message"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

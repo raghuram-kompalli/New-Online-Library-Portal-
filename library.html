@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Library Page</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+header {
+  background: #1e90ff;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  width: 90%;
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+th {
+  background: #eee;
+}
+
+.borrowed {
+  color: red;
+  font-weight: bold;
+}
+
+.available {
+  color: green;
+  font-weight: bold;
+}
+
+button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Library Page</h1>
+</header>
+
+<div class="container">
+  <h2>Book Catalog</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Subject</th>
+        <th>Status</th>
+        <th>Borrowed By</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="bookTable"></tbody>
+  </table>
+
+  <br>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+/* LOGIN CHECK */
+const currentUser = localStorage.getItem("currentUser");
+if (!currentUser) {
+  window.location.href = "index.html";
+}
+
+/* BOOK DATA */
+let books = [
+  { id: 1, title: "Math Basics", subject: "Math", borrowedBy: "" },
+  { id: 2, title: "Science Explorer", subject: "Science", borrowedBy: "" },
+  { id: 3, title: "English Grammar", subject: "English", borrowedBy: "" },
+  { id: 4, title: "World History", subject: "Social", borrowedBy: "" },
+  { id: 5, title: "Motivation 101", subject: "Motivation", borrowedBy: "" }
+];
+
+/* LOAD TABLE */
+function renderBooks() {
+  const tbody = document.getElementById("bookTable");
+  tbody.innerHTML = "";
+
+  books.forEach(book => {
+    const tr = document.createElement("tr");
+
+    const status = book.borrowedBy
+      ? `<span class="borrowed">Borrowed</span>`
+      : `<span class="available">Available</span>`;
+
+    const actionBtn = book.borrowedBy === ""
+      ? `<button onclick="borrowBook(${book.id})">Borrow</button>`
+      : (book.borrowedBy === currentUser
+          ? `<button onclick="unborrowBook(${book.id})">Unborrow</button>`
+          : `-`);
+
+    tr.innerHTML = `
+      <td>${book.title}</td>
+      <td>${book.subject}</td>
+      <td>${status}</td>
+      <td>${book.borrowedBy || "-"}</td>
+      <td>${actionBtn}</td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+}
+
+/* BORROW */
+function borrowBook(id) {
+  const book = books.find(b => b.id === id);
+  if (!book.borrowedBy) {
+    book.borrowedBy = currentUser;
+    renderBooks();
+  }
+}
+
+/* UNBORROW */
+function unborrowBook(id) {
+  const book = books.find(b => b.id === id);
+  if (book.borrowedBy === currentUser) {
+    book.borrowedBy = "";
+    renderBooks();
+  }
+}
+
+/* LOGOUT */
+function logout() {
+  localStorage.removeItem("currentUser");
+  window.location.href = "index.html";
+}
+
+renderBooks();
+</script>
+
+</body>
+</html>
